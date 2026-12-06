@@ -1,0 +1,148 @@
+<section id="cockpit" class="cockpit">
+  <!-- Live MJPEG Stream from app.py (/video_feed) -->
+  <img id="streamFeed" src="/video_feed" alt="Live ESP32-CAM + YOLO Stream" class="stream-video" />
+  <div class="scanlines"></div>
+
+  <!-- Center Reticle -->
+  <div class="hud-layer reticle-wrap">
+    <div class="reticle">
+      <span class="corner tl"></span><span class="corner tr"></span>
+      <span class="corner bl"></span><span class="corner br"></span>
+      <span class="dot"></span>
+    </div>
+  </div>
+
+  <!-- TOP-LEFT: Telemetry Pill + ESP32 Connection Bar + Key Map -->
+  <div class="hud-layer top-left">
+    <div class="hud-glass status-pill mono">
+      <span id="sysDot" class="pulse-dot"></span>
+      <span id="hudTime">00:00:00</span>
+      <span class="sep">|</span>
+      <span class="link-badge"><i id="camLed" class="led"></i>CAM <span id="hudCamIp">192.168.50.1</span></span>
+      <span class="sep">|</span>
+      <span class="link-badge"><i id="mcuLed" class="led"></i>MCU <span id="hudMcuIp">192.168.4.1</span></span>
+    </div>
+
+    <div class="hud-glass connect-bar">
+      <input id="camIpInput" type="text" value="192.168.50.1" title="ESP32-CAM IP" placeholder="CAM IP" />
+      <input id="mcuIpInput" type="text" value="192.168.4.1" title="ESP32 NodeMCU IP" placeholder="MCU IP" />
+      <button id="connectBtn" type="button" class="btn-cyan">Connect</button>
+      <button id="mockBtn" type="button" class="btn-dark">Cam: Webcam</button>
+      <button id="mcuBtn" type="button" class="btn-dark btn-live">MCU: Live</button>
+    </div>
+
+    <div class="hud-glass key-legend mono">
+      <div class="legend-title">KEY MAP // LEGION</div>
+      <div><b>Q</b> Capture YOLO Snap</div>
+      <div><b>R</b> Center All Servos (90°)</div>
+      <div><b>C</b> Clean Screen (Hide HUD)</div>
+      <div><b>F</b> Fullscreen Mode</div>
+      <div><b>DRAG</b> Orbit 3D Leg CAD</div>
+    </div>
+  </div>
+
+  <!-- TOP-RIGHT: Rigged 3D CAD Model (Only Leg 1 Articulates) -->
+  <div class="hud-layer top-right">
+    <div class="hud-glass cad-box">
+      <div class="cad-head mono">
+        <div class="cad-label">3D CAD // <span id="cadAngleLabel">C:90° F:90° T:90°</span></div>
+        <button id="cadResetBtn" type="button" class="cad-reset-btn" title="Reset Camera View">↺</button>
+      </div>
+      <div id="cadContainer"></div>
+      <div class="cad-hint mono">LEG 1 RIG · DRAG TO ORBIT</div>
+    </div>
+  </div>
+
+  <!-- MIDDLE-RIGHT: Comments / Telemetry from ESP32 -->
+  <div class="hud-layer mid-right">
+    <div class="hud-glass log-box">
+      <div class="log-head mono">
+        <span>ESP32 // TELEMETRY LOG</span>
+        <span id="jsStatusTag" class="live-tag">READY</span>
+      </div>
+      <div id="espLog" class="esp-log mono"></div>
+    </div>
+  </div>
+
+  <!-- BOTTOM-LEFT: LEGION Friend Mechanics Widget (3-DOF Servos + N20 PWM Drive + Snap) -->
+  <div class="hud-layer bottom-left">
+    <div class="hud-glass motion-widget">
+      <!-- 3-DOF Leg Servos -->
+      <div class="motion-panel">
+        <div class="panel-head mono">
+          <span>3-DOF LEG SERVOS</span>
+          <span class="pin-tag">GPIO 13 · 14 · 27</span>
+        </div>
+
+        <div class="servo-row">
+          <div class="servo-meta mono">
+            <span class="joint-name"><i class="dot-c"></i>COXA</span>
+            <strong id="cVal">90°</strong>
+          </div>
+          <input id="coxaSlider" class="cyber-slider" type="range" min="0" max="180" value="90" data-joint="c" />
+        </div>
+
+        <div class="servo-row">
+          <div class="servo-meta mono">
+            <span class="joint-name"><i class="dot-f"></i>FEMUR</span>
+            <strong id="fVal">90°</strong>
+          </div>
+          <input id="femurSlider" class="cyber-slider" type="range" min="0" max="180" value="90" data-joint="f" />
+        </div>
+
+        <div class="servo-row">
+          <div class="servo-meta mono">
+            <span class="joint-name"><i class="dot-t"></i>TIBIA</span>
+            <strong id="tVal">90°</strong>
+          </div>
+          <input id="tibiaSlider" class="cyber-slider amber-slider" type="range" min="0" max="180" value="90" data-joint="t" />
+        </div>
+
+        <button id="centerBtn" type="button" class="btn-center mono">CENTER ALL TO 90°</button>
+      </div>
+
+      <div class="panel-divider"></div>
+
+      <!-- N20 Wheel Motor -->
+      <div class="motion-panel motor-panel">
+        <div class="panel-head mono">
+          <span>N20 WHEEL DRIVE</span>
+          <span id="motorBadge" class="motor-badge">IDLE</span>
+        </div>
+
+        <div class="servo-row">
+          <div class="servo-meta mono">
+            <span class="joint-name">PWM SPEED</span>
+            <strong id="sVal">200</strong>
+          </div>
+          <input id="speedSlider" class="cyber-slider emerald-slider" type="range" min="80" max="255" value="200" />
+        </div>
+
+        <div class="motor-btn-row">
+          <button id="revBtn" type="button" class="game-key motor-btn mono" title="Hold to Reverse">◀ REV</button>
+          <button id="stopBtn" type="button" class="game-key motor-stop-btn mono" title="Stop Motor">■ STOP</button>
+          <button id="fwdBtn" type="button" class="game-key motor-btn mono" title="Hold to Forward">FWD ▶</button>
+        </div>
+
+        <div class="widget-footer mono">
+          <span id="cmdStatus" class="cmd-status">Status: Ready</span>
+          <button id="snapBtn" type="button" class="game-key snap-key mono">Q SNAP</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM-RIGHT: FPS, Signal, Clean Screen (C) & Fullscreen (F) -->
+  <div class="bottom-right">
+    <div class="hud-layer hud-glass telemetry-pill mono">
+      <span>FPS <strong id="fpsCount">0</strong></span>
+      <span class="signal-bars" title="Wi-Fi Signal">
+        <i></i><i></i><i></i><i class="dim"></i>
+      </span>
+    </div>
+    <button id="cleanBtn" type="button" class="clean-keep hud-glass ctrl-btn mono" title="Clean Screen (C)">C // HUD</button>
+    <button id="fullscreenBtn" type="button" class="clean-keep hud-glass ctrl-btn" title="Fullscreen (F)">⛶</button>
+  </div>
+
+  <a href="#project-docs" class="hud-layer scroll-cue mono">Scroll down for Project PDF, Roadmap &amp; Snaps ↓</a>
+</section>

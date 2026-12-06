@@ -1,0 +1,42 @@
+<main id="project-docs" class="docs-wrap">
+  <section class="doc-card">
+    <div class="doc-head">
+      <div>
+        <span class="eyebrow mono">PROJECT BRIEF &amp; PROPOSAL</span>
+        <h2>ARANEA: Hybrid Wheeled-Quadruped Search &amp; Rescue Bot</h2>
+      </div>
+    </div>
+    <iframe src="assets/ARANEA_BudgetProposal.pdf" title="ARANEA Budget Proposal PDF" class="pdf-frame"></iframe>
+  </section>
+
+  <section class="doc-card">
+    <div class="doc-head">
+      <div>
+        <span class="eyebrow mono amber">DEVELOPMENT MILESTONES</span>
+        <h2>Project Roadmap</h2>
+      </div>
+      <label class="upload-btn">
+        Load roadmap.png
+        <input id="roadmapUpload" type="file" accept="image/*" hidden />
+      </label>
+    </div>
+    <div id="roadmapDefault" class="roadmap-grid hidden">
+      <div class="road-step done"><span class="mono">PHASE 1 // DONE</span><h3>CAD, BOM &amp; 1-Leg Build</h3><p>Hexagonal chassis, 1 articulated leg, wheel drive &amp; YOLO ready.</p></div>
+      <div class="road-step now"><span class="mono">PHASE 2 // NOW</span><h3>Live HUD &amp; Integration</h3><p>ESP32-CAM stream, YOLO human/object detection &amp; 1-leg demo.</p></div>
+      <div class="road-step"><span class="mono">PHASE 3 // NEXT</span><h3>4-Leg Prototype 1</h3><p>Full 12-servo inverse kinematics &amp; rubble field testing.</p></div>
+      <div class="road-step"><span class="mono">PHASE 4 // FINAL</span><h3>6-Leg Hexapod + LoRa</h3><p>MLX90640 thermal camera, SX1278 mesh &amp; tether winch.</p></div>
+    </div>
+    <img id="roadmapImg" src="assets/1796377839423.png" alt="ARANEA Roadmap" class="roadmap-img" />
+  </section>
+
+  <section class="doc-card">
+    <div class="doc-head">
+      <div>
+        <span class="eyebrow mono green">LOCAL FOLDER // snaps/</span>
+        <h2>Saved YOLO Detection Snaps</h2>
+      </div>
+      <span id="snapCount" class="mono muted">0 snaps</span>
+    </div>
+    <div id="snapsGrid" class="snaps-grid"></div>
+  </section>
+</main>

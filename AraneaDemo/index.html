@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARANEA // Tactical Drone-HUD &amp; Project Portal</title>
+  <link rel="stylesheet" href="css/hud.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/STLLoader.js"></script>
+</head>
+<body>
+  <div id="cockpit-slot"></div>
+  <div id="docs-slot"></div>
+
+  <!-- Snap Zoom Modal -->
+  <div id="snapModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span id="modalTitle" class="mono">snap.jpg</span>
+        <button id="closeModalBtn" type="button">✕</button>
+      </div>
+      <img id="modalImg" alt="YOLO Snap" />
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
