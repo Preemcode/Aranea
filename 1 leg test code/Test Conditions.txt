@@ -1,0 +1,16 @@
+Test Conditions:
+
+Hardware Rig: Isolated 3-DOF wheeled-leg prototype (3× MG90S servos + 1× N20 gear motor via DRV8833) controlled by an ESP32 NodeMCU and paired with an AI-Thinker ESP32-CAM (OV3660).   
+
+Power Setup: Dedicated regulated 5V DC bench supply powering the servos, DRV8833, and ESP32-CAM, tied to the ESP32 NodeMCU via a unified common ground (GND) rail.  
+
+ Network & Vision: Air-gapped local Wi-Fi SoftAP (LegionTest, 192.168.4.1) connecting the NodeMCU, static-IP ESP32-CAM (192.168.4.50), and host PC running the Flask + YOLO26n Cockpit HUD under indoor lab lighting.
+
+
+Measured Parameters
+
+Input Variables: Regulated rail voltage (5V DC), commanded joint angles (0°–180° across Coxa, Femur, and Tibia), N20 motor PWM speed (80–255), and camera/vision settings (VGA/QVGA resolution, YOLO26n inference size 320–480 px).  
+
+ Output Metrics: HTTP command response latency, live MJPEG/YOLO26n frame rate (FPS), human-detection confidence and 5-frame confirmation accuracy, physical joint sweep limits without mechanical binding, and 5V rail stability (zero brownouts under simultaneous actuation and streaming).  
+
+ Measurement Tools: Digital multimeter (5V rail & ground continuity checks), Aranea Cockpit HUD live telemetry (real-time FPS counter, HTTP link status, and timestamped event logs), browser DevTools (Network/Console diagnostics), and Arduino Serial Monitor (115200 baud). 

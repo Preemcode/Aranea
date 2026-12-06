@@ -1,0 +1,27 @@
+Physical Guarding
+
+Isolated Bench Mounting: The 3-DOF leg assembly is secured to a stationary test rig during open-frame testing, keeping the spinning N20 wheel and articulated linkages clear of operators and loose wiring.
+
+Mechanical Alignment & Enclosures: 3D-printed PETG/ASA brackets shield servo splines and structural joints; all MG90S horns are zeroed at 90° before assembly to prevent linkage collisions and stripped gears.   
+
+Clear Operating Zone: A designated bench perimeter is maintained during full-range Coxa, Femur, and Tibia sweeps and high-PWM wheel runs
+
+
+Electrical Protection
+
+Power Rail Isolation: High-current loads (3× MG90S servos, DRV8833, and ESP32-CAM) run on a dedicated regulated 5V DC supply separated from the ESP32 NodeMCU logic power, tied together only through a unified common ground (GND) bus.
+
+Motor Driver Safeguards: The DRV8833 H-bridge provides built-in overcurrent, short-circuit, and thermal shutdown protection for the N20 gear motor, with its SLP pin tied to 3.3V logic for controlled activation.
+
+Chassis Scaling Protection: The full 4-legged build adds a high-current 5V buck converter for 2S LiPo regulation and an IRLZ44N MOSFET for controlled camera power gating.
+
+
+Firmware Fail-SafesSafe
+
+ Boot State: On startup, the NodeMCU initializes all three servos to neutral 90° and forces DRV8833 IN1/IN2 PWM outputs to 0 (STOP) before bringing up the Wi-Fi server. 
+
+  Hardware-Level Input Clamping: The ESP32 firmware enforces constrain() bounds (0°–180° for servos, 0–255 for PWM speed) so malformed or out-of-range HTTP requests cannot overdrive the actuators.   
+
+Dead-Man's Switch & Emergency Stop: N20 motor controls use momentary pointer events (pointerup, pointerleave, pointercancel) plus a window.blur auto-stop and a dedicated STOP button, halting the wheel immediately if the operator releases the button or switches windows.  
+
+ Network & Buffer Guards: Client-side 50 ms slider throttling prevents HTTP flooding of the ESP32, while the Python hub enforces HTTP timeouts (0.8s) and a 1.5 MB MJPEG buffer cap to prevent freezes or memory leaks. 
